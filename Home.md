@@ -1,6 +1,6 @@
 # Welcome to RenLocalizer Wiki
 
-![RenLocalizer Banner](../../renlocalizer-banner-min.png)
+![RenLocalizer Banner](https://github.com/Lord0fTurk/RenLocalizer/blob/main/src/gui/fluent/resources/renlocalizer-banner-min.png)
 
 Welcome to the official documentation for **RenLocalizer**, the advanced translation and localization tool for Ren'Py visual novels. Whether you are a solo developer looking to reach a global audience or a translation team managing complex projects, this Wiki will guide you through every feature.
 
