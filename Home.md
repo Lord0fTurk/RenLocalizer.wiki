@@ -12,7 +12,6 @@ Welcome to the official documentation for **RenLocalizer**, the advanced transla
 *   [[Installation]] — How to set up RenLocalizer on Windows, Linux, and macOS.
 *   [[AI-Engines]] — Configuring OpenAI, Gemini, and Local LLMs.
 *   [[LM-Studio-Guide]] — Specialized guide for offline translation with LM Studio & Qwen.
-*   [[Output-Formats]] — Understanding SIMPLE vs OLD_NEW translation files.
 *   [[Performance-Optimization]] — Best settings for Multi-Endpoint, threads, and speed.
 
 ### 🛠️ Advanced Features
