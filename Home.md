@@ -38,3 +38,5 @@ Welcome to the official documentation for **RenLocalizer**, the advanced transla
 
 ---
 > 💡 **Tip:** New to RenLocalizer? Start with the [[Installation]] guide!
+
+**Warning: If the source language, i.e., the original language of the game, is not English, select the original language of the game from the interface, not the automatic option. Otherwise, some texts may not be automatically detected by Google and may remain untranslated.**
