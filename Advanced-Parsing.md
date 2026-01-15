@@ -42,3 +42,15 @@ Categorize and select exactly what you want to translate in **Settings > Text Ty
 ## 🔹 6. Normalization & Encoding
 RenLocalizer automatically detects file encodings and normalizes them to **UTF-8 with BOM**. 
 > 🛡️ **Benefit:** Prevents "Mojibake" (broken characters) in languages like Russian, Chinese, or Japanese.
+
+---
+
+## 🔹 7. Force Runtime Translation (Hook)
+Sometime Ren'Py source code contains dynamic strings that are not wrapped in `_()` or `!t` flags. These strings often appear untranslated in games even after processing.
+
+*   **How it Works:** 
+    *   RenLocalizer injects a small script (`01_renlocalizer_runtime.rpy`) into the game folder.
+    *   This script hooks into the engine's text processing pipeline (`config.replace_text`).
+    *   Every time a string is displayed, it checks if a translation exists in the current language files.
+*   **When to Use:** Use this if you see quest descriptions, item names, or dynamic UI elements that remain untranslated.
+*   **Status:** **Disabled by default** to ensure maximum compatibility with other mods (like Zenpy). Enable it in **Settings > Translation Settings**.
