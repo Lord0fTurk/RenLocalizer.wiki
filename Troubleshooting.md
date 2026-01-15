@@ -25,6 +25,10 @@ Most issues in RenLocalizer can be resolved by checking the logs or the diagnost
 *   **Cause:** Original files aren't UTF-8 (Common in Japanese/Russian games).
 *   **Solution:** RenLocalizer tries to fix this automatically. If it fails, open the file in **Notepad++** and "Convert to UTF-8 with BOM" manually.
 
+### 5. Some strings (Quests/Menus) are still in English
+*   **Cause:** The game code uses dynamic variables without translation flags (`!t`).
+*   **Solution:** Enable **Force Runtime Translation** in Settings. This will dynamically translate these strings while the game is running.
+
 ---
 
 ## 🔍 How to Debug a Crash
