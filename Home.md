@@ -1,6 +1,6 @@
 # 📂 Welcome to RenLocalizer Wiki
 
-![RenLocalizer Banner](https://github.com/Lord0fTurk/RenLocalizer/blob/main/src/gui/fluent/resources/renlocalizer-banner-min.png)
+![RenLocalizer Banner](../../renlocalizer-banner-min.png)
 
 Welcome to the official documentation for **RenLocalizer**, the advanced translation and localization tool for Ren'Py visual novels. Whether you are a solo developer looking to reach a global audience or a translation team managing complex projects, this Wiki will guide you through every feature.
 
@@ -10,11 +10,13 @@ Welcome to the official documentation for **RenLocalizer**, the advanced transla
 
 ### 🚀 Getting Started
 *   [[Installation]] — How to set up RenLocalizer on Windows, Linux, and macOS.
+*   [[Interactive-Mode-Guide]] — **(NEW)** A beginner's guide to using the CLI wizard.
 *   [[AI-Engines]] — Configuring OpenAI, Gemini, and Local LLMs.
-*   [[LM-Studio-Guide]] — Specialized guide for offline translation with LM Studio & Qwen.
-*   [[Performance-Optimization]] — Best settings for Multi-Endpoint, threads, and speed.
+*   [[Settings-UI-Reference]] — **(NEW)** Detailed explanation of every option in the Settings menu.
+*   [[Output-Formats]] — Understanding SIMPLE vs OLD_NEW translation files.
 
 ### 🛠️ Advanced Features
+*   [[External-AI-Translation]] — Export strings to JSON for manual AI translation (ChatGPT/Claude).
 *   [[Advanced-Parsing]] — Understanding AST scanning, Deep Scan, and RPYC/RPYMC readers.
 *   [[RPA-Extraction]] — How to use the built-in UnRPA tool to unlock game assets.
 *   [[Glossary-Management]] — How to enforce specific terminology across your game.
@@ -38,5 +40,3 @@ Welcome to the official documentation for **RenLocalizer**, the advanced transla
 
 ---
 > 💡 **Tip:** New to RenLocalizer? Start with the [[Installation]] guide!
-
-**Warning: If the source language, i.e., the original language of the game, is not English, select the original language of the game from the interface, not the automatic option. Otherwise, some texts may not be automatically detected by Google and may remain untranslated.**
