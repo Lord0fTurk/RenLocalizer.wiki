@@ -5,7 +5,6 @@
 ### 🚀 Getting Started
 *   [[AI-Engines]]
 *   [[LM-Studio-Guide]]
-*   [[Output-Formats]]
 *   [[Performance-Optimization]]
 
 ### 🛠️ Advanced Features
