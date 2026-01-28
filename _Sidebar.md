@@ -5,9 +5,11 @@
 ### 🚀 Getting Started
 *   [[AI-Engines]]
 *   [[LM-Studio-Guide]]
+*   [[Output-Formats]]
 *   [[Performance-Optimization]]
 
 ### 🛠️ Advanced Features
+*   [[External-AI-Translation]]
 *   [[Advanced-Parsing]]
 *   [[RPA-Extraction]]
 *   [[Glossary-Management]]
