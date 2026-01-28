@@ -15,7 +15,6 @@ Welcome to the official documentation for **RenLocalizer**, the advanced transla
 *   [[Settings-UI-Reference]] — **(NEW)** Detailed explanation of every option in the Settings menu.
 
 ### 🛠️ Advanced Features
-*   [[External-AI-Translation]] — Export strings to JSON for manual AI translation (ChatGPT/Claude).
 *   [[Advanced-Parsing]] — Understanding AST scanning, Deep Scan, and RPYC/RPYMC readers.
 *   [[RPA-Extraction]] — How to use the built-in UnRPA tool to unlock game assets.
 *   [[Glossary-Management]] — How to enforce specific terminology across your game.
