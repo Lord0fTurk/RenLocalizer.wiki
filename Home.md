@@ -13,10 +13,8 @@ Welcome to the official documentation for **RenLocalizer**, the advanced transla
 *   [[Interactive-Mode-Guide]] — **(NEW)** A beginner's guide to using the CLI wizard.
 *   [[AI-Engines]] — Configuring OpenAI, Gemini, and Local LLMs.
 *   [[Settings-UI-Reference]] — **(NEW)** Detailed explanation of every option in the Settings menu.
-*   [[Output-Formats]] — Understanding SIMPLE vs OLD_NEW translation files.
 
 ### 🛠️ Advanced Features
-*   [[External-AI-Translation]] — Export strings to JSON for manual AI translation (ChatGPT/Claude).
 *   [[Advanced-Parsing]] — Understanding AST scanning, Deep Scan, and RPYC/RPYMC readers.
 *   [[RPA-Extraction]] — How to use the built-in UnRPA tool to unlock game assets.
 *   [[Glossary-Management]] — How to enforce specific terminology across your game.
