@@ -56,11 +56,13 @@ Introduced in v2.6.0, this technology ensures that translations remain linked to
 Sometime Ren'Py source code contains dynamic strings that are not wrapped in `_()` or `!t` flags. These strings often appear untranslated in games even after processing.
 
 *   **How it Works:** 
-    *   RenLocalizer injects a small script (`01_renlocalizer_runtime.rpy`) into the game folder.
-    *   This script hooks into the engine's text processing pipeline (`config.replace_text`).
+    *   RenLocalizer injects a small script (`zzz_renlocalizer_runtime.rpy`) into the game folder.
+    *   This script uses a **Dual-Hook Strategy:**
+        1.  `config.say_menu_text_filter` — Catches text *before* variable substitution.
+        2.  `config.replace_text` — Catches text *after* rendering.
     *   Every time a string is displayed, it checks if a translation exists in the current language files.
 *   **When to Use:** Use this if you see quest descriptions, item names, or dynamic UI elements that remain untranslated.
-*   **Status:** **Enforced Active** in v2.6.4+ to ensure maximum coverage.
+*   **How to Enable:** **Tools > Runtime Hook Generator** or enable "Auto Hook Gen" in Settings.
 
 ---
 
