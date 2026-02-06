@@ -9,6 +9,7 @@ Instead of using a single connection, RenLocalizer "races" multiple requests acr
 
 *   **Lingva Fallback:** If the primary service rate-limits you, the app automatically switches to Lingva servers.
 *   **Result:** Translation speed jumps from ~3 strings/sec to **~10+ strings/sec**.
+*   **Important:** Ensure "Aggressive Translation" is **OFF** in Settings. Enabling it forces double-checks for every line, reducing speed by ~50%.
 
 ---
 
