@@ -60,4 +60,23 @@ Sometime Ren'Py source code contains dynamic strings that are not wrapped in `_(
     *   This script hooks into the engine's text processing pipeline (`config.replace_text`).
     *   Every time a string is displayed, it checks if a translation exists in the current language files.
 *   **When to Use:** Use this if you see quest descriptions, item names, or dynamic UI elements that remain untranslated.
-*   **Status:** **Disabled by default** to ensure maximum compatibility with other mods (like Zenpy). Enable it in **Settings > Translation Settings**.
+*   **Status:** **Enforced Active** in v2.6.4+ to ensure maximum coverage.
+
+---
+
+## 🔹 9. Syntax Guard v3.1 (Hybrid Strategy)
+RenLocalizer employs a military-grade syntax protection system to prevent AI translators (Google, DeepL, LLMs) from breaking your game code.
+
+### 🛡️ Three Layers of Defense
+1.  **Wrapper Tag Removal:** Outer tags like `{i}...{/i}` are surgically removed *before* translation and re-attached *after*. This prevents the AI from translating `i` to `Ben` or moving the tags to the wrong place.
+2.  **Placeholder Masking:** Internal tags and variables are converted to unbreakable tokems:
+    *   `[variable]` → `XRPYXVAR0XRPYX`
+    *   `save slot %s` → `save slot XRPYXFMT1XRPYX` (New in v2.6.4!)
+    *   This ensures Google sees "XRPYX..." (a made-up word) instead of code, preventing hallucinations.
+3.  **Bracket Healing (Cerrah):** A final post-processing step that fixes specific corruptions caused by Neural Machine Translation quirks:
+    *   `[ [text]` → `[[text]` (Fixes detailed parsing of double brackets)
+    *   `[ var ]` → `[var]` (Removes illegal spaces)
+    *   `[list [ 1 ] ]` → `[list[1]]` (Repairs nested variable access)
+
+> **Why "Hybrid"?** It combines the safety of removing tags (Layer 1) with the precision of masking (Layer 2) and the robustness of regex repair (Layer 3).
+
