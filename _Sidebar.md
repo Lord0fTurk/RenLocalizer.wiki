@@ -5,6 +5,8 @@
 ### 🚀 Getting Started
 *   [[AI-Engines]]
 *   [[LM-Studio-Guide]]
+*   [[Interactive-Mode-Guide]]
+*   [[Settings-UI-Reference]]
 *   [[Output-Formats]]
 *   [[Performance-Optimization]]
 
