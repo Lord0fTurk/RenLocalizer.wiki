@@ -29,6 +29,40 @@ Enable **Deep Scan** in settings to trigger a recursive analysis of the entire p
 
 ---
 
+## 🔹 4b. Deep Extraction Engine *(v2.7.1)*
+An advanced extension of Deep Scan that captures previously invisible text:
+
+### Tier Classification
+| Tier | Purpose | Examples |
+|------|---------|----------|
+| **Tier-1** (16 calls) | Always-text API calls | `renpy.notify`, `renpy.confirm`, `Character`, `Text`, `ui.text` |
+| **Tier-2** (4 calls) | Contextual UI calls | `QuickSave`, `CopyToClipboard`, `FilePageNameInputValue`, `Help` |
+| **Tier-3** (30+ calls) | **Blacklist** — never extract | `Jump`, `Call`, `Show`, `Hide`, `Play`, `SetVariable` |
+
+### Variable Name Heuristics
+**DeepVariableAnalyzer** scores variable names 0.0–1.0 to decide extraction:
+*   ✅ `quest_title` → translatable (suffix `_title`)
+*   ✅ `config.name` → translatable (exact match)
+*   ❌ `persistent.flags` → non-translatable (namespace `persistent`)
+*   ❌ `audio_volume` → non-translatable (prefix `audio_`)
+
+### New Extraction Targets
+*   **Bare define/default:** `define quest_title = "text"` without `_()` wrapper
+*   **f-string templates:** `f"Welcome back, {player}!"` → `"Welcome back, [player]!"`
+*   **Multi-line structures:** Dict/list with `title`, `desc`, `name` keys
+*   **Tooltip properties:** `tooltip "hint text"` in screen language
+*   **Extended API calls:** `QuickSave(message=...)`, `CopyToClipboard(...)`, `narrator(...)`, `renpy.display_notify(...)`
+
+### False Positive Prevention
+15 compiled regex patterns filter technical strings: file paths, hex colors, URLs, snake_case identifiers, CONSTANT_NAMES, etc.
+
+### Config Toggles
+Seven granular settings in `config.json` for full control over what gets extracted.
+
+> 📖 See [Deep Extraction Design](Deep-Extraction-Design) for architecture details.
+
+---
+
 ## 🔹 5. Text Types Filter
 Categorize and select exactly what you want to translate in **Settings > Text Types**:
 
