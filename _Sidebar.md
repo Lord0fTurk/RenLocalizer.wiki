@@ -1,5 +1,6 @@
 ### 📖 Documentation
 *   [[Home]]
+*   [[LITE-RELEASE-GUIDE]]
 *   [[Installation]]
 
 ### 🚀 Getting Started
