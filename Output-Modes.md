@@ -8,17 +8,17 @@ RenLocalizer can produce translations in **two different formats**. Your choice 
 
 | Your situation | 🏆 Pick this mode |
 |---------------|-------------------|
-| 🆕 First translation ever | **Standard** (bulletproof) |
-| 🎮 Small/medium game (< 50k lines) | **Standard** (works perfectly) |
-| 🏟️ Large game (> 50k lines) | **Native TLID** (much faster) |
-| 🏗️ Sandbox / simulation game | **Native TLID** (dynamic text overload) |
-| 🔞 Adult game | **Standard** (more tested) |
+| 🆕 First translation ever | **Native TLID** (default, fastest) |
+| 🎮 Small/medium game (< 50k lines) | **Native TLID** (perfect, zero overhead) |
+| 🏟️ Large game (> 50k lines) | **Native TLID** (pure native, blazing fast) |
+| 🏗️ Sandbox / simulation game | **Native TLID** (dynamic text handled natively) |
+| 🧩 Some screen text stays untranslated | **Standard** (runtime hook catches tricky texts) |
 
 ---
 
 ## ✨ Mode 1: Standard (Strings.json + Runtime Hook)
 
-The default mode. **Every line** goes through a runtime hook that intercepts text display and swaps it with the translation.
+Uses a runtime hook that intercepts text display and swaps it with the translation. Maximum compatibility with all Ren'Py versions and game types.
 
 ```
 ┌──────────┐     ┌──────────────┐     ┌───────────┐
@@ -40,17 +40,11 @@ The default mode. **Every line** goes through a runtime hook that intercepts tex
 
 ---
 
-## ⚡ Mode 2: Native TLID (Experimental)
+## ⚡ Mode 2: Native TLID (Recommended)
 
-**Dialog** is written directly as Ren'Py translation blocks (`translate turkish start_52f47bbf:`). **UI text** still uses a lightweight runtime hook.
+**Dialog** is written directly as Ren'Py native translation blocks (`translate turkish start_52f47bbf:`). **UI text** is auto-exported as `translate turkish strings:` blocks alongside the TLID files — **zero scripts, zero hooks, pure native**.
 
 ```
-┌──────────┐     ┌──────────────────┐     ┌───────────┐
-│ Game     │ ──▶ │ Ren'Py's native  │ ──▶ │ Translated│
-│ displays │     │ translation      │     │ dialog    │
-│ dialog   │     │ system (built-in)│     │ appears   │
-└──────────┘     └──────────────────┘     └───────────┘
-
 ┌──────────┐     ┌────────────────────────────┐     ┌───────────┐
 │ Game     │ ──▶ │ Ren'Py's native             │ ──▶ │ Translated│
 │ displays │     │ translation system          │     │ dialog    │
@@ -58,9 +52,9 @@ The default mode. **Every line** goes through a runtime hook that intercepts tex
 └──────────┘     └────────────────────────────┘     └───────────┘
 
 ┌──────────┐     ┌────────────────────────────┐     ┌───────────┐
-│ Game     │ ──▶ │ Auto-exported              │ ──▶ │ Translated│
-│ displays │     │ translate strings: blocks  │     │ UI text   │
-│ UI text  │     │ (Ren'Py native, no hook)   │     │ appears   │
+│ Game     │ ──▶ │ Auto-exported translate    │ ──▶ │ Translated│
+│ displays │     │ strings: blocks (native)   │     │ UI text   │
+│ UI text  │     │ no Python code runs        │     │ appears   │
 └──────────┘     └────────────────────────────┘     └───────────┘
 ```
 

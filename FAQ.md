@@ -88,7 +88,7 @@ That's intentional — RenLocalizer protects game code:
 | Symptom | Likely cause | Fix |
 |---------|-------------|-----|
 | 🔴 "The string has been translated more than once" | Duplicate entries in `tl/` | Delete `tl/` folder, re-translate from scratch |
-| 🔴 "Syntax error" in parse | A Ren'Py tag was corrupted | Switch to **Native TLID** mode and re-translate |
+| 🔴 "Syntax error" in parse | A Ren'Py tag was corrupted | Try switching output modes and re-translate |
 | 🟡 Game crashes on launch | Missing font for new characters | Use the **Font Injector** in Toolbox |
 
 ### ❔ Turkish characters show as boxes (□□□)

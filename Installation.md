@@ -70,7 +70,7 @@ When the app opens, you'll see:
 
 ```
 ┌─────────────────────────────────────────────────┐
-│ 🏠 | ⚙️ | 📋 | 🛠️     ← Sidebar navigation      │
+│ 🏠 | ⚙️ | 📋 | 📚 | 🛠️    ← Sidebar navigation  │
 │                                                   │
 │  ┌────── Project Setup ──────┐                    │
 │  │ 📁 Browse Folder          │ ← Click here!      │
