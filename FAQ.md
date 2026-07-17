@@ -1,120 +1,152 @@
-# 📖 RenLocalizer Comprehensive Guide & FAQ
-
-This document is your primary resource for understanding settings, optimizing performance, and troubleshooting issues in RenLocalizer.
+# ❓ Frequently Asked Questions
 
 ---
 
-## ⚡ 1. Speed & Performance
+## 🚀 Getting Started
 
-### Why are some lines untranslated? ("Aggressive Translation")
-By default, **"Aggressive Translation"** mode is **disabled** for maximum speed.
-*   **What it does when enabled:** If the primary engine fails to translate a line (returning the exact same text), the program automatically:
-    1.  Retries using a **different server mirror** (e.g., switches between Google Mirrors).
-    2.  If that still fails, it uses **Lingva Translate** or another fallback engine.
-*   **When to Enable:** If you see untranslated lines after the first pass, enable "Aggressive Translation" in **Settings > Advanced** and run the translation again.
+### ❔ Does RenLocalizer modify my original game files?
 
-### How to speed up AI Translation?
-*   **Batch Size:** Increase "AI Batch Size" in settings (Default is 50). Values up to 100 are often safe for GPT-4o.
-*   **Model Choice:** Use faster models like `gpt-4o-mini`, `gemini-1.5-flash`, or a quantified Local LLM (7B parameters).
-*   **Parallel Processing:** Ensure "Max Threads" is set appropriately for your CPU/Network.
+**No, never.** All translated files are written to `tl/<language>/` inside your game folder. Your original `.rpy` files stay untouched. Delete the `tl/` folder → translation is completely removed.
 
----
+### ❔ What kind of games can I translate?
 
-## ⚙️ 2. Translation Settings Explained ("Translate What?")
+Any **Ren'Py visual novel** — the most popular VN engine. Look for a `game/` folder with `.rpy` or `.rpyc` files inside the game directory.
 
-These settings control *which* parts of the game are modified.
+> 🚫 Does NOT work with: Unity, RPG Maker, Unreal Engine, or custom engines.
 
-### A. Core Content (Safe)
-*   **Translate Dialogue:** The main story text (`say` statements).
-*   **Translate Menus:** The choice buttons in the game.
-*   **Deep Extraction (v2.7+):** Extracts hidden text from variables, complex dicts, and f-strings. See [[Deep-Extraction-Design]].
+### ❔ How long does translation take?
 
-### B. Interface & UI (Moderate Risk)
-*   **Translate UI (strings.json):** Standard Ren'Py interface text (Save, Load, Preferences).
-*   **Translate Buttons:** Texts inside manual `textbutton` elements.
-*   **Translate Tooltips:** Popup text when hovering over elements.
+| Game size | Lines | ⏱️ Google | ⏱️ AI Engine |
+|-----------|-------|-----------|-------------|
+| 🟢 Small | ~5,000 | 1–2 min | 3–5 min |
+| 🟡 Medium | ~20,000 | 5–10 min | 15–30 min |
+| 🔴 Large | ~100,000+ | 20–45 min | 1–3 hours |
 
-### C. Technical & Advanced (High Risk)
-*   **Extract Deep String Definitions:** Captures text assigned to variables (`define var = "text"`). 
-    *   *⚠️ Risk:* Some games use these for logic checks. Avoid if the game crashes after translation.
-*   **Atomic Segments (Angle-Pipe):** Handles strings like `<Option A|Option B>`.
+### ❔ Can I stop translation mid-way?
+
+**Yes!** Click "⏹ STOP TRANSLATION". Everything translated so far is saved. Lines already in the Translation Memory won't be re-translated when you resume.
+
+### ❔ How do I see the translation in-game?
+
+1. ▶️ Launch the game normally
+2. ⚙️ Open **Settings** (main menu or in-game)
+3. 🌍 Find the **Language** option
+4. ✅ Select your translated language
+5. 🎉 All text should now appear in your language
 
 ---
 
-## 🛑 3. Installation & Startup Issues
+## ⚙️ Engines & Configuration
 
-### "Windows protected your PC" (SmartScreen)
-*   **Cause:** We are open-source and don't carry a paid digital signature.
-*   **Solution:** Click **"More Info"** -> **"Run Anyway"**.
+### ❔ Does Google Translate require an API key?
 
-### Antivirus / False Positives
-*   **Cause:** Security software often flags unverified Python binaries.
-*   **Solution:** Add the RenLocalizer folder to your Antivirus **Exclusions** list.
+**No.** Google Translate works **for free** with zero setup. Just select it and go. It uses Google's public web translation infrastructure.
 
-### "Missing MSVCP140.dll"
-*   **Solution:** Install the **Visual C++ Redistributable** package from Microsoft.
+### ❔ Why are some lines not translated?
 
----
+That's intentional — RenLocalizer protects game code:
 
-## 🎮 4. In-Game Issues & Missing Text
+| Skipped content | Why |
+|----------------|-----|
+| 🔧 `[variable]` references | Names, numbers, dynamic content |
+| 🏷️ `{#tag}` markers | Ren'Py disambiguation tags |
+| 🔠 Short ALL_CAPS (`STR`, `DEX`) | Game stat abbreviations (but `SAVE`, `LOAD`, `PLAY` are now whitelisted!) |
+| ⚙️ Code parameters | Font names, image paths, color codes |
+| 📏 Single characters (`<`, `>`) | UI navigation markers |
 
-### "Some parts are still in English."
-*   **Solution 1:** Enable the **Runtime Hook** in Settings. This injects a filter into Ren'Py to translate dynamic text at runtime.
-*   **Solution 2:** The text might be an **Image** (PNG/JPG). Use an OCR/Image translator for those as RenLocalizer only handles text files.
+> This is **normal and necessary** — translating these would break the game.
 
-### "I see squares (□□□) instead of text."
-*   **Cause:** The game's font doesn't support your language's characters.
-*   **Solution:** Use **Tools > Font Injection**. Choose a Google Font (like `Inter` or `Roboto`) and let RenLocalizer inject it into the game.
+### ❔ My AI engine (OpenAI/DeepSeek) returns errors
 
-### "My Save Game is broken / Crashes on load."
-*   **Rule:** **START A NEW GAME.** Loading an old English save after translating scripts often causes Ren'Py to crash due to ID mismatches.
+| Error | Likely cause | Fix |
+|-------|-------------|-----|
+| 🔴 `401 Unauthorized` | Invalid API key | Check your key in Settings |
+| 🔴 `429 Too Many Requests` | Rate limited | Reduce Concurrency, increase Delay |
+| 🔴 `Content filtered` | Adult content blocked | Use an **Uncensored** model (Dolphin, Abliterated) |
+| 🔴 `400 Bad Request` | Bad model name | Verify the model exists and is spelled correctly |
 
-### "Smart Data Path" (v2.7.4)
-*   If your translation data or settings aren't saving, check the **Smart Data Path** in Settings. You can enable **Portable Mode** to keep data within the app folder.
+### ❔ How do I set up Local LLM (Ollama)?
 
----
+```
+1. Install Ollama from ollama.com
+2. Open terminal: ollama pull dolphin-3.0  (or any model)
+3. In RenLocalizer Settings:
+   - Engine → Local LLM
+   - URL → http://localhost:11434/v1
+   - Model → dolphin-3.0
+4. Start translating! 🚀
+```
 
-## 🤖 5. AI & Local LLM Troubleshooting
-
-### Connection Failing (Local LLM)
-1. Is **Ollama** or **LM Studio** running with an OpenAI-compatible server?
-2. Is the **Model Name** exact? (e.g., `llama3.1:8b`).
-3. **Internal IP:** Use `http://127.0.0.1:11434/v1` for Ollama.
-
-### Safety / Censorship Errors
-*   **Gemini:** Set Safety Settings to `BLOCK_NONE` in RenLocalizer settings.
-*   **OpenAI/Claude:** Use "NSW Fallback" or an uncensored model for adult titles.
-
----
-
-## 🛡️ 6. Placeholder & Syntax Protection
-
-### "The AI broke my [variables]!"
-*   **v2.7 Solution:** RenLocalizer uses `⟦RLPH_0⟧` tokens for maximum safety.
-*   If you are using **Web Google Translate**, ensure **"Use HTML Mode"** is **OFF**.
-*   If you are using **Cloud APIs (Gemini/DeepL)**, ensure **"Use HTML Mode"** is **ON**.
+> 🔞 **For adult games, always use "Uncensored" models.** Standard models (Llama, Qwen) will refuse sexual content.
 
 ---
 
-## 📂 7. RPA & Compressed Games
+## 🛠️ Troubleshooting
 
-### "No texts found" even with RPYC Reader.
-1. Some games hide files in `.rpa` archives. Use **Tools > RPA Extractor** first.
-2. If the game is encrypted with a custom key, RenLocalizer might not be able to read it without a specialized decryptor.
+### ❔ Game won't start after translation
+
+| Symptom | Likely cause | Fix |
+|---------|-------------|-----|
+| 🔴 "The string has been translated more than once" | Duplicate entries in `tl/` | Delete `tl/` folder, re-translate from scratch |
+| 🔴 "Syntax error" in parse | A Ren'Py tag was corrupted | Switch to **Native TLID** mode and re-translate |
+| 🟡 Game crashes on launch | Missing font for new characters | Use the **Font Injector** in Toolbox |
+
+### ❔ Turkish characters show as boxes (□□□)
+
+The game's font doesn't support Turkish characters. Use the **Font Injector** tool in the Toolbox tab — it automatically adds compatible fonts.
+
+### ❔ Translation is too slow
+
+Try these settings tweaks:
+
+```
+Settings → Performance:
+  🔄 Concurrent Threads: 6–8
+  ⏱️ Request Delay: 0.2–0.5
+  📦 Batch Size: 25–50
+  🔁 Aggressive Retry: OFF
+```
+
+This gives ~3x speed boost.
+
+### ❔ Memory (RAM) usage is very high
+
+Normal for large games with 50k+ lines. Try:
+- Reduce **Batch Size** to 10–15
+- Close other applications
+- Process the game in smaller chunks (translate half the files at a time)
+
+### ❔ "Could not initialize GLX" on Linux
+
+```bash
+# Force software rendering:
+QT_QUICK_BACKEND=software ./RenLocalizer.sh
+```
 
 ---
 
-## 💾 8. Cache & Translation Memory
+## ℹ️ General
 
-### "How do I reuse translations?"
-1. Go to **Tools** → **Import from tl/ Folder**.
-2. Select an old translation.
-3. Enable **External TM** in Settings. This saves time and money by matching common Ren'Py UI strings automatically.
+### ❔ How do I check for updates?
 
----
+Enable "Check for Updates" in Settings, or click the update button on the Dashboard. RenLocalizer checks GitHub Releases for new versions.
 
-> [!TIP]
-> **Still having issues?**
-> Check the **Diagnostics** report generated at the end of every translation. It lists exactly which files were skipped and why.
+### ❔ Is RenLocalizer portable?
 
----> 🚩 [Open an issue on GitHub](https://github.com/Lord0fTurk/RenLocalizer/issues) if you need help!
+**Yes!** Settings are stored in `config.json` next to the executable. Copy the whole folder to a USB stick — it runs anywhere.
+
+### ❔ How do I report a bug or request a feature?
+
+Open an issue on GitHub:  
+👉 [https://github.com/Lord0fTurk/RenLocalizer/issues](https://github.com/Lord0fTurk/RenLocalizer/issues)
+
+📎 **Please include:**
+- The log output from the app (use the 📋 Copy Log button)
+- Your OS and RenLocalizer version
+- What you were doing when the error occurred
+
+### ❔ How do I support the project?
+
+- ⭐ Star on GitHub
+- 💬 Spread the word in VN communities
+- 💖 Patreon: [https://www.patreon.com/Lord0fTurk](https://www.patreon.com/Lord0fTurk)

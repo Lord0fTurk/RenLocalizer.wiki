@@ -1,44 +1,54 @@
-# 📂 Welcome to RenLocalizer Wiki
+# 🏠 Welcome to RenLocalizer Wiki
 
-
-Welcome to the official documentation for **RenLocalizer**, the advanced translation and localization tool for Ren'Py visual novels. Whether you are a solo developer looking to reach a global audience or a translation team managing complex projects, this Wiki will guide you through every feature.
-
----
-
-## 📖 Navigation
-
-### 🚀 Getting Started
-*   [[Installation]] — How to set up RenLocalizer on Windows, Linux, and macOS.
-*   [[Interactive-Mode-Guide]] — **(NEW)** A beginner's guide to using the CLI wizard.
-*   [[AI-Engines]] — Configuring OpenAI, Gemini, and Local LLMs.
-*   [[Settings-UI-Reference]] — **(NEW)** Detailed explanation of every option in the Settings menu.
-*   [[Output-Formats]] — Understanding SIMPLE vs OLD_NEW translation files.
-
-### 🛠️ Advanced Features
-*   [[External-AI-Translation]] — Export strings to JSON for manual AI translation (ChatGPT/Claude).
-*   [[External-Translation-Memory]] — **(NEW)** Reuse translations from other games to save time and API costs.
-*   [[Advanced-Parsing]] — Understanding AST scanning, Deep Scan, and RPYC/RPYMC readers.
-*   [[RPA-Extraction]] — How to use the built-in UnRPA tool to unlock game assets.
-*   [[Glossary-Management]] — How to enforce specific terminology across your game.
-*   [[Technical-Filtering]] — Protecting placeholders and Ren'Py syntax.
-*   [[Proxy-and-Rate-Limits]] — Managing proxies to bypass API limits.
-*   [[Web-Google-Translate-Guide]] — Configuration and best practices for free web-based Google Translate.
-
-### 🖥️ Usage & Support
-*   [[CLI-Usage]] — Using RenLocalizer from the terminal for automation.
-*   [[FAQ]] — Common issues and how to solve them.
-*   [[Developer-Guide]] — Information for contributors and tool automation.
+> **Translate Ren'Py visual novels into any language — fast, free, and effortlessly.**  
+> No coding required. No API keys needed for Google Translate.
 
 ---
 
-## ✨ Features at a Glance
+## ✨ What is RenLocalizer?
 
-*   🔹 **Multi-Engine Support:** Google, DeepL, OpenAI, Gemini, and Local LLMs.
-*   🔹 **Smart Parsing:** Protects `[variables]` and `{tags}` automatically.
-*   🔹 **Deep Scanning:** Finds hidden strings in `init python` blocks.
-*   🔹 **Translation Memory:** Reuse translations across games — import from any `tl/` folder.
-*   🔹 **Cross-Platform:** Runs natively on all major operating systems.
-*   🔹 **Open Source:** Licensed under GPL-3.0.
+RenLocalizer is a powerful yet simple desktop app that **automatically translates Ren'Py visual novels**. It scans your game files, extracts all text, translates it using your choice of engine, and saves everything back in Ren'Py's native translation format — ready to play.
 
 ---
-> 💡 **Tip:** New to RenLocalizer? Start with the [[Installation]] guide!
+
+## 🌟 Features at a Glance
+
+| | Feature | What it does |
+|---|---|---|
+| 🌐 | **Multi-Engine Support** | Google (free), OpenAI, DeepSeek, Local LLM, LibreTranslate |
+| 📦 | **Two Output Modes** | Standard (strings.json) or Native TLID (Ren'Py native blocks) |
+| 🧠 | **AI Translation** | Smart context-aware translation with temperature control |
+| 💾 | **Translation Memory** | Never translate the same line twice — cached automatically |
+| 🛠️ | **Toolbox** | Font injector, Ren'Py Lint doctor, Glossary extractor |
+| 📂 | **RPA & RPYC Support** | Extracts text from compressed and compiled game files |
+| 🎨 | **6 Themes + 8 Languages** | Dark, Light, Neon + UI in 8 languages |
+| 🖥️ | **Cross-Platform** | Windows, Linux, macOS |
+
+---
+
+## 📖 Quick Navigation
+
+| Page | What you'll find |
+|------|-----------------|
+| [[Installation]] | 📥 Download and run on any OS |
+| [[Quick-Start]] | ⚡ First translation in 5 minutes |
+| [[Settings-and-Engines]] | ⚙️ All settings, engines, and AI tuning explained |
+| [[Output-Modes]] | 📦 Standard vs Native TLID — which to pick? |
+| [[Toolbox]] | 🛠️ Font fixer, Lint checker, Glossary tool |
+| [[FAQ]] | ❓ Common issues and solutions |
+
+---
+
+## 🚀 Your First Translation in 3 Steps
+
+| Step | Action | Time |
+|-----|--------|------|
+| **1** | 🎮 Open your game folder or EXE | 10 seconds |
+| **2** | 🌐 Pick engine and language (Google + Turkish) | 5 seconds |
+| **3** | ▶️ Click **"START TRANSLATION"** | 1–30 minutes |
+
+That's it. When it's done, launch your game and switch to your language in the settings menu.
+
+---
+
+> 💡 **Tip:** Don't worry — RenLocalizer **never touches your original game files**. Everything is written to a `tl/<language>/` folder. Delete it to remove the translation completely.

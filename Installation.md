@@ -1,67 +1,88 @@
 # 📥 Installation Guide
 
-RenLocalizer is designed to be flexible. You can run it as a standalone executable on Windows or from the source code on any platform (macOS, Linux, Windows).
+Getting RenLocalizer up and running takes less than a minute.
 
 ---
 
-## 🪟 Windows (Standalone)
-The easiest way to use RenLocalizer on Windows:
+## 🪟 Windows (Recommended)
 
-1.  Navigate to the [Releases](https://github.com/Lord0fTurk/RenLocalizer/releases) page.
-2.  Download the latest `RenLocalizer_vX.X.X_Windows.zip`.
-3.  **Extract** the ZIP file to a folder of your choice.
-4.  Run `RenLocalizer.exe` to start the GUI.
-15: 
-16: > 🚀 **v2.7.4 Update:** RenLocalizer now defaults to **System Mode** (AppData). If you specifically want a portable experience (e.g., on a USB stick), toggle **Portable Mode** in Settings to move all your data next to the executable.
+```mermaid
+graph LR
+    A[Download ZIP] --> B[Extract]
+    B --> C[Run .EXE]
+    C --> D[✨ Ready!]
+```
 
----
+1. 🖱️ Go to the [Releases page](https://github.com/Lord0fTurk/RenLocalizer/releases)
+2. 📦 Download the latest `RenLocalizer_vX.X.X_Windows.zip`
+3. 📂 Extract to any folder (Desktop, Program Files, USB stick — works anywhere)
+4. 🚀 Double-click `RenLocalizer.exe`
 
-## 🍎 macOS & 🐧 Linux (from Source)
-Since RenLocalizer is built with Python 3, it works natively on Unix-based systems.
-
-### 📋 Prerequisites
-*   **Python 3.10** or higher.
-*   **pip** (Python package manager).
-
-### 🛠️ Step-by-Step Setup
-1.  **Clone the Repository:**
-    ```bash
-    git clone https://github.com/Lord0fTurk/RenLocalizer.git
-    cd RenLocalizer
-    ```
-
-2.  **Create a Virtual Environment (Recommended):**
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # macOS/Linux
-    # venv\Scripts\activate   # Windows
-    ```
-
-3.  **Install Dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-4.  **Launch the Application:**
-    *   **GUI:** `python run.py`
-    *   **CLI:** `python run_cli.py`
+> Windows Defender might show a warning — just click **"Run anyway"**. This is an open-source project, 100% safe.
 
 ---
 
-## 🚀 Convenience Scripts
-We provide pre-made scripts to handle the environment setup automatically:
+## 🐧 Linux
 
-*   **`RenLocalizer.sh`**: Sets up the VENV and launches the GUI.
-*   **`RenLocalizerCLI.sh`**: Sets up the VENV and launches the CLI.
+### 🥧 Option A — AppImage (Recommended)
 
-> 💡 **Note:** Make sure to grant execution permissions on Linux/macOS:
-> `chmod +x RenLocalizer.sh`
+```bash
+chmod +x RenLocalizer-Linux-x64.AppImage
+./RenLocalizer-Linux-x64.AppImage
+```
+
+### 🐍 Option B — From Source
+
+```bash
+git clone https://github.com/Lord0fTurk/RenLocalizer.git
+cd RenLocalizer
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python run_lite.py
+```
+
+### 🔧 Linux Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| ❌ "Could not initialize GLX" | `QT_QUICK_BACKEND=software ./RenLocalizer.sh` |
+| ❌ Missing emoji/icons | `sudo apt install fonts-noto-color-emoji` (Ubuntu) or `sudo dnf install google-noto-color-emoji-fonts` (Fedora) |
 
 ---
 
-## 📦 Core Dependencies
-The tool relies on these main libraries:
-*   **UI:** `PyQt6` & `PyQt6-Fluent-Widgets`
-*   **AI:** `openai`, `google-genai`
-*   **Extraction:** `unrpa`
-*   **Engines:** `requests`, `httpx`, `beautifulsoup4`
+## 🍎 macOS
+
+```bash
+git clone https://github.com/Lord0fTurk/RenLocalizer.git
+cd RenLocalizer
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python3 run_lite.py
+```
+
+---
+
+## ✅ First Launch Checklist
+
+When the app opens, you'll see:
+
+```
+┌─────────────────────────────────────────────────┐
+│ 🏠 | ⚙️ | 📋 | 🛠️     ← Sidebar navigation      │
+│                                                   │
+│  ┌────── Project Setup ──────┐                    │
+│  │ 📁 Browse Folder          │ ← Click here!      │
+│  │ 🎮 Browse EXE File        │                    │
+│  └────────────────────────────┘                    │
+│                                                   │
+│  ⚡ [████████████████████] System Ready           │
+└─────────────────────────────────────────────────┘
+```
+
+> 💡 **Portable-friendly:** All settings are saved in `config.json` next to the executable. Copy the whole folder to a USB stick and run it anywhere.
+
+---
+
+## ➡️ Next: [[Quick-Start]]

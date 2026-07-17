@@ -1,34 +1,21 @@
-### 📖 Documentation
-*   [[Home]]
-*   [[LITE-RELEASE-GUIDE]]
-*   [[Installation]]
+### 📖 Navigation
 
-### 🚀 Getting Started
-*   [[AI-Engines]]
-*   [[LM-Studio-Guide]]
-*   [[Interactive-Mode-Guide]]
-*   [[Settings-UI-Reference]]
-*   [[Performance-Optimization]]
+* 🏠 [[Home]] — Welcome & overview
+* 📥 [[Installation]] — Download & setup
+* ⚡ [[Quick-Start]] — First translation in 5 min
 
-### 🛠️ Advanced Features
-*   [[Advanced-Parsing]]
-*   [[RPA-Extraction]]
-*   [[Glossary-Management]]
-*   [[External-Translation-Memory]] — **(NEW)** Reuse translations across games
-*   [[Technical-Filtering]]
-*   [[Proxy-and-Rate-Limits]]
-*   [[Web-Google-Translate-Guide]]
+### ⚙️ Configuration
 
-### 🔬 Design Docs
-*   [[Deep-Extraction-Design]]
-*   [[Output-Formats]]
-*   [[External-AI-Translation]]
+* ⚙️ [[Settings-and-Engines]] — All settings & AI engines
+* 📦 [[Output-Modes]] — Standard vs Native TLID
+* 🛠️ [[Toolbox]] — Font, Lint & Glossary tools
 
-### 🖥️ Usage & Help
-*   [[CLI-Usage]]
-*   [[FAQ]]
-*   [[Developer-Guide]]
+### ❓ Help
+
+* ❓ [[FAQ]] — Common questions & fixes
 
 ---
-*   [Report an Issue](https://github.com/Lord0fTurk/RenLocalizer/issues)
-*   [Project Source](https://github.com/Lord0fTurk/RenLocalizer)
+
+* [⭐ GitHub Project](https://github.com/Lord0fTurk/RenLocalizer)
+* [🐛 Report a Bug](https://github.com/Lord0fTurk/RenLocalizer/issues)
+* [💖 Support on Patreon](https://www.patreon.com/Lord0fTurk)
