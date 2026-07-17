@@ -1,13 +1,13 @@
 # 🛠️ Toolbox
 
-The Toolbox tab (4th icon in the sidebar) gives you **3 essential tools** to polish your translation. No command line, no complex setup — just click and go.
+The Toolbox tab (5th icon in the sidebar) gives you **4 essential tools** to polish your translation. No command line, no complex setup — just click and go.
 
 ---
 
 ## 🔤 Tool 1: Font Helper & Injector
 
 > **Problem:** Turkish characters (İ, Ö, Ü, Ğ, Ş, Ç) show as `□□□` or `[]` in-game.  
-> **Solution:** This tool adds Turkish-compatible fonts to your game.
+> **Solution:** Two tools work together — **Font Check** scans for hardcoded fonts, **Google Font Injector** downloads and injects Unicode-compatible fonts.
 
 ### 🎯 When to use
 
@@ -19,13 +19,14 @@ Instead of: `Merhaba, nasılsın?`
 ```
 Step 1  ──▶  Select your game project (should already be loaded)
 Step 2  ──▶  Set your target language (e.g., Turkish)
-Step 3  ──▶  Click "🔤 Run Font Injector"
-Step 4  ──▶  Launch the game — characters now display correctly! ✅
+Step 3  ──▶  Click "⚡ Run Font Injector" to check compatibility
+Step 4  ──▶  Click "🔽 Google Fonts" to download and inject a compatible font
+Step 5  ──▶  Launch the game — characters now display correctly! ✅
 ```
 
-### 🧠 How it works
+### 🧠 Google Font Injector
 
-The tool scans your game for all font references (`gui.text_font`, `style.*.font`, `{font=...}` tags, `FontGroup()`, etc.) and injects font override scripts that support your target language's character set.
+Automatically downloads fonts from Google Fonts (Noto Sans, Inter, Open Sans for Turkish; plus Arabic, Persian, CJK, Cyrillic, Thai, Vietnamese) and injects them using Ren'Py's runtime font hook system. Works even with hardcoded fonts.
 
 > ⚠️ **Backup recommended.** This tool modifies game files (but always safely).
 
@@ -67,7 +68,7 @@ Step 4  ──▶  Fix reported issues, re-translate if needed
 ## 📚 Tool 3: Glossary Extractor
 
 > **Problem:** Character names, locations, and proper nouns keep getting translated.  
-> **Solution:** This tool extracts all recurring terms into a glossary file — protect them in one place.
+> **Solution:** This tool extracts recurring terms into a glossary file. For full glossary management (add/delete, import/export, batch translate), use the dedicated **📚 Glossary** sidebar tab.
 
 ### 🎯 When to use
 
@@ -75,13 +76,13 @@ Step 4  ──▶  Fix reported issues, re-translate if needed
 - You want consistent terminology across the whole game
 - Building a reference list for your translation team
 
-### 📋 How to use
+### 📋 How to use (Toolbox)
 
 ```
 Step 1  ──▶  Select your game project
-Step 2  ──▶  Click "📚 Run Glossary Extractor"
-Step 3  ──▶  Find the glossary.json file in the project root
-Step 4  ──▶  Edit it to add translations for each term
+Step 2  ──▶  Click "📚 Run Glossary Extractor" in Toolbox
+Step 3  ──▶  Go to the Glossary sidebar tab to view, edit, and manage terms
+Step 4  ──▶  Import/export or batch translate empty terms
 ```
 
 ### 📄 Glossary File Format
@@ -95,13 +96,4 @@ Step 4  ──▶  Edit it to add translations for each term
 }
 ```
 
-### 💡 Pro Tips
-
-| Tip | Why |
-|-----|-----|
-| ✅ Keep character names **unchanged** | They're proper nouns |
-| ✅ Translate place names | "Redwood City" → "Kızıltaş Şehri" |
-| ✅ Add game-specific terms | "Mana", "HP", "Quest" — whatever is unique |
-| ❌ Don't add common words | "Hello", "Goodbye" — let the engine handle these |
-
-> 🔄 The glossary is checked during translation. Terms in the glossary will **never** be translated differently.
+> 💡 **Tip:** Use the **Glossary** sidebar tab (4th icon) for full term management — add terms manually, import from JSON/CSV/XLSX, export, and batch translate empty terms via Google.

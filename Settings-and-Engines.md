@@ -20,11 +20,10 @@ The Settings panel (2nd icon in the sidebar) groups everything into clean, theme
 
 | Mode | Best for | How it works |
 |------|----------|-------------|
-| ✨ **Standard (Strings.json)** | ✅ Most games, first-time users | All text → `strings.json` → runtime hook replaces it in-game |
-| ⚡ **Native TLID** | 🏆 Large games (50k+ lines) | Dialog → native Ren'Py `translate` blocks. UI text → lightweight hook |
+| ⚡ **Native TLID (Recommended — Default)** | 🏆 Most games, best performance | Dialog → native Ren'Py `translate` blocks. UI → auto-export `translate strings:` blocks. Pure native, zero scripts. |
+| ✨ **Standard (Strings.json)** | ✅ Games with complex dynamic UI | All text → `strings.json` → runtime hook replaces it in-game |
 
-> 💡 **New to this?** Keep Standard mode. It's bulletproof and works with every game.  
-> 🔄 **Want to switch?** You can change modes and re-translate anytime — existing translations stay.
+> 💡 **Native TLID** is now the default — faster, native, zero overhead. Switch to **Standard** if some dynamic screen text stays untranslated.
 
 📖 **Detailed comparison:** [[Output-Modes]]
 

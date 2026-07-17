@@ -14,12 +14,12 @@ RenLocalizer is a powerful yet simple desktop app that **automatically translate
 ## 🌟 Features at a Glance
 
 | | Feature | What it does |
-|---|---|---|
+|---|---|---|---|
 | 🌐 | **Multi-Engine Support** | Google (free), OpenAI, DeepSeek, Local LLM, LibreTranslate |
-| 📦 | **Two Output Modes** | Standard (strings.json) or Native TLID (Ren'Py native blocks) |
+| 📦 | **Two Output Modes** | Standard (runtime hook) or Native TLID (Ren'Py native blocks, default) |
 | 🧠 | **AI Translation** | Smart context-aware translation with temperature control |
-| 💾 | **Translation Memory** | Never translate the same line twice — cached automatically |
-| 🛠️ | **Toolbox** | Font injector, Ren'Py Lint doctor, Glossary extractor |
+| 📚 | **Glossary Management** | Full term management — add/delete, import/export, batch translate |
+| 🛠️ | **Toolbox** | Font checker, Google Font injector, Ren'Py Lint doctor, Glossary extractor |
 | 📂 | **RPA & RPYC Support** | Extracts text from compressed and compiled game files |
 | 🎨 | **6 Themes + 8 Languages** | Dark, Light, Neon + UI in 8 languages |
 | 🖥️ | **Cross-Platform** | Windows, Linux, macOS |
