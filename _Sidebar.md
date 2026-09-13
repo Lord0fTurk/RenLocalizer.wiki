@@ -1,21 +1,22 @@
 ### 📖 Navigation
 
-* 🏠 [[Home]] — Welcome & overview
-* 📥 [[Installation]] — Download & setup
-* ⚡ [[Quick-Start]] — First translation in 5 min
+* 🏠 [[Home]] — Welcome & Overview
+* 📥 [[Installation]] — Download & Setup
+* ⚡ [[Quick-Start]] — First Translation in 3 Steps
 
-### ⚙️ Configuration
+### ⚙️ Configuration & Features
 
-* ⚙️ [[Settings-and-Engines]] — All settings & AI engines
-* 📦 [[Output-Modes]] — Standard vs Native TLID
-* 🛠️ [[Toolbox]] — Font, Lint & Glossary tools
+* ⚙️ [[Settings-and-Engines]] — Engines, Profiles & AI Tuning
+* 📦 [[Output-Modes]] — Native TLID vs Standard Hook
+* 🛠️ [[Toolbox]] — RPA, RPYC & Glossary Utilities
 
-### ❓ Help
+### ❓ Support & Help
 
-* ❓ [[FAQ]] — Common questions & fixes
+* ❓ [[FAQ]] — Common Questions & Fixes
 
 ---
 
-* [⭐ GitHub Project](https://github.com/Lord0fTurk/RenLocalizer)
-* [🐛 Report a Bug](https://github.com/Lord0fTurk/RenLocalizer/issues)
-* [💖 Support on Patreon](https://www.patreon.com/Lord0fTurk)
+* [⭐ GitHub Repository](https://github.com/Lord0fTurk/RenLocalizer)
+* [📦 Releases](https://github.com/Lord0fTurk/RenLocalizer/releases)
+* [🐛 Report an Issue](https://github.com/Lord0fTurk/RenLocalizer/issues)
+* [💖 Support on Patreon](https://www.patreon.com/cw/LordOfTurk)

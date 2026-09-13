@@ -1,109 +1,91 @@
-# 📦 Output Modes: Standard vs Native TLID
+# 📦 Output Modes: Native TLID vs Standard Runtime Hook
 
-RenLocalizer can produce translations in **two different formats**. Your choice affects game performance and compatibility.
-
----
-
-## 🎯 Quick Decision Guide
-
-| Your situation | 🏆 Pick this mode |
-|---------------|-------------------|
-| 🆕 First translation ever | **Native TLID** (default, fastest) |
-| 🎮 Small/medium game (< 50k lines) | **Native TLID** (perfect, zero overhead) |
-| 🏟️ Large game (> 50k lines) | **Native TLID** (pure native, blazing fast) |
-| 🏗️ Sandbox / simulation game | **Native TLID** (dynamic text handled natively) |
-| 🧩 Some screen text stays untranslated | **Standard** (runtime hook catches tricky texts) |
+RenLocalizer can generate your game translations in two distinct formats. Depending on your game's complexity and script structure, choosing the right output mode ensures maximum performance and zero crashes.
 
 ---
 
-## ✨ Mode 1: Standard (Strings.json + Runtime Hook)
+## 🎯 Quick Comparison
 
-Uses a runtime hook that intercepts text display and swaps it with the translation. Maximum compatibility with all Ren'Py versions and game types.
-
-```
-┌──────────┐     ┌──────────────┐     ┌───────────┐
-│ Game     │ ──▶ │ Runtime Hook │ ──▶ │ Translated│
-│ displays │     │ (looks up in │     │ text      │
-│ text     │     │ strings.json)│     │ appears   │
-└──────────┘     └──────────────┘     └───────────┘
-```
-
-✅ **Pros:**
-- Works with every Ren'Py game
-- Catches ALL text — dialogs, UI, menus, screens
-- Most battle-tested mode (years of use)
-
-⚠️ **Cons:**
-- Slight performance overhead on every text display
-- Full runtime hook is ~1,035 lines of code
-- Can cause stutter in games with 100+ text renders per frame
+| Feature | ⚡ Native TLID Mode (Default — Recommended) | ✨ Standard Mode (Runtime Hook) |
+|:---|:---|:---|
+| **Best For** | 🏆 95% of visual novels, maximum performance | Complex dynamic UI screens, interactive sandboxes |
+| **How it Works** | Pure native Ren'Py `translate <lang>` & `strings:` blocks | Injects `zzz_renlocalizer_runtime.rpy` + `strings.json` |
+| **Execution Speed** | 🚀 **Pure C-level speed** (zero overhead) | Fast O(1) in-memory lookup with MRU caching |
+| **Runtime Scripts** | ❌ None (no Python hook runs during gameplay) | Yes (~1,365 lines runtime hook v4.2.0) |
+| **Dynamic Interpolation** | Handled natively by Ren'Py | Pre- & post-interpolation matching |
+| **Compatibility** | Ren'Py 6.99 to 8.x+ | Ren'Py 7.x to 8.x+ (Python 2 & 3 safe) |
 
 ---
 
-## ⚡ Mode 2: Native TLID (Recommended)
+## ⚡ Mode 1: Native TLID (Recommended — Default)
 
-**Dialog** is written directly as Ren'Py native translation blocks (`translate turkish start_52f47bbf:`). **UI text** is auto-exported as `translate turkish strings:` blocks alongside the TLID files — **zero scripts, zero hooks, pure native**.
+In **Native TLID Mode**, RenLocalizer writes dialogue lines directly into official Ren'Py translation blocks matching the original statement hashes:
 
-```
-┌──────────┐     ┌────────────────────────────┐     ┌───────────┐
-│ Game     │ ──▶ │ Ren'Py's native             │ ──▶ │ Translated│
-│ displays │     │ translation system          │     │ dialog    │
-│ dialog   │     │ (matches TLID blocks)       │     │ appears   │
-└──────────┘     └────────────────────────────┘     └───────────┘
-
-┌──────────┐     ┌────────────────────────────┐     ┌───────────┐
-│ Game     │ ──▶ │ Auto-exported translate    │ ──▶ │ Translated│
-│ displays │     │ strings: blocks (native)   │     │ UI text   │
-│ UI text  │     │ no Python code runs        │     │ appears   │
-└──────────┘     └────────────────────────────┘     └───────────┘
+```renpy
+# tl/turkish/script.rpy
+translate turkish start_52f47bbf:
+    # e "Hello, world!"
+    e "Merhaba, dünya!"
 ```
 
-✅ **Pros:**
-- **Pure native speed** — no Python code runs during gameplay
-- Dialog uses Ren'Py's own optimized C-level lookup
-- UI text uses built-in `translate strings:` system
-- Zero memory overhead, zero scripts
-- Works perfectly for ~90% of games
+UI elements, choice menus, and screen texts are automatically extracted and generated as standard `translate strings:` blocks:
 
-⚠️ **Cons:**
-- Dynamic Python {variable} texts and runtime-concatenated strings (quest + "(?)" buttons) may not be captured
-- Some games define UI text in Python data structures — these are extracted but shouldn't miss in most cases
-- If parts of the interface stay untranslated, switch to **Standard mode**
+```renpy
+# tl/turkish/common.rpy
+translate turkish strings:
+    old "Start Game"
+    new "Oyuna Başla"
+```
 
----
-
-## 🔬 Technical Differences
-
-| Aspect | Standard Mode | Native TLID Mode |
-|--------|--------------|------------------|
-| 📄 **Dialog format** | `strings.json` entries | `translate turkish start_<hash>:` blocks |
-| 📄 **UI text format** | `strings.json` entries | Auto-exported `translate strings:` blocks |
-| 🔌 **Runtime hook** | ~1,035 lines (full hook) | ❌ None — pure native |
-| 🐍 **Python compat** | Python 3 only | Python 2 + 3 (no scripts) |
-| 🧪 **Maturity** | Years of production use | New in v2.8.8 |
-| 🏎️ **Performance** | Baseline | ⚡ Fastest (zero overhead) |
-| 📋 **Screen harvesting** | ✅ Yes | ❌ Not needed (native) |
-| 🔄 **Template matching** | ✅ Yes | ❌ For dynamic {variable} texts |
-| 🌍 **RTL support** | ✅ Built-in | ✅ Ren'Py handles it |
-| 🔗 **Dynamic/concatenated text** | ✅ Handled | ⚠️ May miss some |
+### ✅ Advantages:
+- **Zero Performance Impact:** No custom Python scripts run during gameplay; uses Ren'Py's optimized internal lookup.
+- **Save File Compatibility:** Completely safe for existing save states and rollbacks.
+- **Clean Structure:** 100% compliant with standard Ren'Py SDK distribution standards.
 
 ---
 
-## 🔄 Switching Modes
+## ✨ Mode 2: Standard Mode (Strings.json + Runtime Hook v4.2.0)
 
-You can switch between modes **anytime**. Just:
+In **Standard Mode**, RenLocalizer bundles translations into a high-performance `strings.json` dictionary and injects a smart runtime interceptor (`zzz_renlocalizer_runtime.rpy`):
 
-1. ⚙️ Open **Settings → Output Mode**
-2. 🔘 Click **Standard** or **Native TLID**
-3. 🚀 Start translation again
+```
+┌──────────────┐      ┌─────────────────────────────┐      ┌──────────────────┐
+│ Game Screen  │ ───► │ Runtime Hook (v4.2.0)       │ ───► │ Translated Text  │
+│ displays     │      │ - Exact O(1) lookup         │      │ seamlessly       │
+│ text         │      │ - Case-insensitive fallback │      │ rendered         │
+└──────────────┘      └─────────────────────────────┘      └──────────────────┘
+```
 
-> 💡 **Existing translations are preserved.** Only newly processed lines use the new format. To fully switch, clear the Translation Memory first.
+### ✅ When to Use:
+- When playing sandbox games or complex RPGs with heavily scripted, dynamic Python UI strings (e.g. inventory counters, quest markers, dynamic stats).
+- When some screen buttons or system overlays remain untranslated under Native TLID mode.
+- Features automatic **Screen Harvesting** (scans active Ren'Py screens during gameplay) and **automatic RTL text shaping** for Arabic, Persian, and Hebrew.
+
+---
+
+## 🛡️ Anti-Crash Protection (Ren'Py 7.5+ & 8.x)
+
+Modern Ren'Py engines crash if the same `old "..."` string is defined more than once within `translate strings:` blocks.
+
+**How RenLocalizer guarantees zero crashes:**
+1. RenLocalizer automatically tracks all existing `tl/` files and pre-existing string entries.
+2. Identical UI strings across multiple `.rpy` files are merged into a single unique translation repository.
+3. Duplicate placeholder keys are automatically skipped, completely eliminating the infamous:
+   > *"The string '...' has been translated more than once in the same language."* error.
+
+---
+
+## 🔄 How to Switch Modes
+
+You can switch output modes at any time on the main dashboard:
+1. Under **Output Settings**, toggle between **Native TLID** and **Standard**.
+2. Click **Start Translation (▶)**.
+3. Your translation memory preserves previously translated lines, instantly regenerating the files in your chosen format!
 
 ---
 
 ## ⚠️ Known Limitation
 
-**Python-defined UI text** (quest logs, schedules, dynamically generated screen text) may not be fully translated in Native TLID mode. These texts are stored in Python variables like:
 
 ```python
 default quests = {

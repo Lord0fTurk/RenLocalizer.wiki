@@ -1,152 +1,99 @@
-# ❓ Frequently Asked Questions
+# ❓ Frequently Asked Questions (FAQ)
+
+Everything you need to know about translating Ren'Py visual novels with RenLocalizer.
 
 ---
 
-## 🚀 Getting Started
+## 🚀 General & Gameplay
 
 ### ❔ Does RenLocalizer modify my original game files?
+**No, never.** All translation data is isolated within the `tl/<language>/` directory inside the game folder. Your original game scripts (`.rpy`, `.rpyc`) remain 100% untouched. To completely uninstall a translation, simply delete the `tl/<language>/` folder.
 
-**No, never.** All translated files are written to `tl/<language>/` inside your game folder. Your original `.rpy` files stay untouched. Delete the `tl/` folder → translation is completely removed.
+### ❔ How do I activate the translation in-game?
+1. Launch the game normally.
+2. Open the in-game **Preferences / Settings** screen.
+3. Find the **Language** setting and select your translated language.
+4. All dialogues, menus, and interfaces will immediately switch to your language!
 
-### ❔ What kind of games can I translate?
-
-Any **Ren'Py visual novel** — the most popular VN engine. Look for a `game/` folder with `.rpy` or `.rpyc` files inside the game directory.
-
-> 🚫 Does NOT work with: Unity, RPG Maker, Unreal Engine, or custom engines.
-
-### ❔ How long does translation take?
-
-| Game size | Lines | ⏱️ Google | ⏱️ AI Engine |
-|-----------|-------|-----------|-------------|
-| 🟢 Small | ~5,000 | 1–2 min | 3–5 min |
-| 🟡 Medium | ~20,000 | 5–10 min | 15–30 min |
-| 🔴 Large | ~100,000+ | 20–45 min | 1–3 hours |
-
-### ❔ Can I stop translation mid-way?
-
-**Yes!** Click "⏹ STOP TRANSLATION". Everything translated so far is saved. Lines already in the Translation Memory won't be re-translated when you resume.
-
-### ❔ How do I see the translation in-game?
-
-1. ▶️ Launch the game normally
-2. ⚙️ Open **Settings** (main menu or in-game)
-3. 🌍 Find the **Language** option
-4. ✅ Select your translated language
-5. 🎉 All text should now appear in your language
+### ❔ Can I stop and resume translation?
+**Yes!** Click **"STOP"** (⏹) at any time. Everything translated up to that point is preserved in the local Translation Memory (`.cache/tm/`). When you resume later, previously translated lines are skipped instantly.
 
 ---
 
-## ⚙️ Engines & Configuration
+## 🤖 AI Engines & Translation Modes
 
-### ❔ Does Google Translate require an API key?
+### ❔ What is the difference between Scene, JSON, and XML modes?
+- 🎭 **Scene / Screenplay Mode (Recommended):** Sends dialogues formatted like a theatre script with speaker names. The AI understands character dynamics, who is being spoken to, gender agreement, and tone. Best for visual novels.
+- 📦 **Standard Structured Mode (JSON):** Sends lines in strict `{ "id": "text" }` pairs. Prevents any line desynchronization. Perfect for UI menus, items, and settings.
+- 📄 **Legacy Grouping Mode (XML):** Packages text in `<item id="N">...</item>` tags. Best for smaller or older local models (e.g. 3B/7B) that may struggle with strict JSON formatting.
 
-**No.** Google Translate works **for free** with zero setup. Just select it and go. It uses Google's public web translation infrastructure.
+### ❔ How does Tencent Hy-MT2 work?
+Tencent Hy-MT2 is a specialized translation model family. When selected in Local LLM:
+- Automatically applies official instruction templates (no system prompt).
+- Activates the official model-card sampling recipe (`temperature: 0.7`, `top_p: 0.6`, `top_k: 20`, `repetition_penalty: 1.05`).
+- Runs at lightning speed even on budget GPUs (e.g. RTX 3050 4GB).
 
-### ❔ Why are some lines not translated?
+### ❔ Why did my AI model refuse to translate adult content?
+Standard commercial models (ChatGPT, vanilla Llama) have strict moral safety guardrails that block NSFW / 18+ content.  
+**Solution:** If translating adult visual novels, use **Uncensored / Abliterated** models in Ollama or LM Studio (such as `dolphin`, `qwen-uncensored`, or `abliterated` Llama variants).
 
-That's intentional — RenLocalizer protects game code:
-
-| Skipped content | Why |
-|----------------|-----|
-| 🔧 `[variable]` references | Names, numbers, dynamic content |
-| 🏷️ `{#tag}` markers | Ren'Py disambiguation tags |
-| 🔠 Short ALL_CAPS (`STR`, `DEX`) | Game stat abbreviations (but `SAVE`, `LOAD`, `PLAY` are now whitelisted!) |
-| ⚙️ Code parameters | Font names, image paths, color codes |
-| 📏 Single characters (`<`, `>`) | UI navigation markers |
-
-> This is **normal and necessary** — translating these would break the game.
-
-### ❔ My AI engine (OpenAI/DeepSeek) returns errors
-
-| Error | Likely cause | Fix |
-|-------|-------------|-----|
-| 🔴 `401 Unauthorized` | Invalid API key | Check your key in Settings |
-| 🔴 `429 Too Many Requests` | Rate limited | Reduce Concurrency, increase Delay |
-| 🔴 `Content filtered` | Adult content blocked | Use an **Uncensored** model (Dolphin, Abliterated) |
-| 🔴 `400 Bad Request` | Bad model name | Verify the model exists and is spelled correctly |
-
-### ❔ How do I set up Local LLM (Ollama)?
-
-```
-1. Install Ollama from ollama.com
-2. Open terminal: ollama pull dolphin-3.0  (or any model)
-3. In RenLocalizer Settings:
-   - Engine → Local LLM
-   - URL → http://localhost:11434/v1
-   - Model → dolphin-3.0
-4. Start translating! 🚀
-```
-
-> 🔞 **For adult games, always use "Uncensored" models.** Standard models (Llama, Qwen) will refuse sexual content.
+### ❔ How do I fix `429 Too Many Requests` API errors?
+Under **⚡ Advanced AI Tuning**:
+1. Lower **AI Concurrency** to `1` or `2`.
+2. Increase **AI Timeout** or add a slight delay between requests.
 
 ---
 
-## 🛠️ Troubleshooting
+## 🛡️ Errors & Troubleshooting
 
-### ❔ Game won't start after translation
+### ❔ Why are some character names or words like `[player]` left in English?
+RenLocalizer features **SyntaxGuard**, which intentionally shields code constructs:
+- Variables like `[player]`, `[score]`, or `{b}` tags must never be translated into dictionary words, or Ren'Py will crash with a variable lookup error.
+- Technical parameters (image paths, sound files, hex color codes) are automatically filtered out.
 
-| Symptom | Likely cause | Fix |
-|---------|-------------|-----|
-| 🔴 "The string has been translated more than once" | Duplicate entries in `tl/` | Delete `tl/` folder, re-translate from scratch |
-| 🔴 "Syntax error" in parse | A Ren'Py tag was corrupted | Try switching output modes and re-translate |
-| 🟡 Game crashes on launch | Missing font for new characters | Use the **Font Injector** in Toolbox |
-
-### ❔ Turkish characters show as boxes (□□□)
-
-The game's font doesn't support Turkish characters. Use the **Font Injector** tool in the Toolbox tab — it automatically adds compatible fonts.
-
-### ❔ Translation is too slow
-
-Try these settings tweaks:
-
+### ❔ How do I protect specific character names from being translated?
+Edit the `glossary.json` file in your RenLocalizer directory:
+```json
+{
+  "Blackwood": "Blackwood",
+  "Silverstone": "Silverstone"
+}
 ```
-Settings → Performance:
-  🔄 Concurrent Threads: 6–8
-  ⏱️ Request Delay: 0.2–0.5
-  📦 Batch Size: 25–50
-  🔁 Aggressive Retry: OFF
-```
+Any term defined in the glossary will remain strictly preserved or replaced according to your rule.
 
-This gives ~3x speed boost.
+### ❔ How does RenLocalizer prevent "Duplicate translation" crashes?
+Ren'Py 7.5+ and 8.x crash if the same `old "..."` line is defined twice in `translate strings:` blocks. RenLocalizer automatically deduplicates all strings across multiple scripts before saving, guaranteeing zero duplicate string crashes.
 
-### ❔ Memory (RAM) usage is very high
+### ❔ Turkish / Cyrillic / Non-Latin characters appear as square boxes (`□□□`)
+This means the original game font does not include Unicode glyphs for your language. 
+- In **Standard Mode**, the runtime hook automatically applies Unicode font fallback.
+- In **Native TLID Mode**, ensure the game's font is set to a Unicode font (e.g. Noto Sans or DejaVu Sans) in the game settings or options.rpy.
 
-Normal for large games with 50k+ lines. Try:
-- Reduce **Batch Size** to 10–15
-- Close other applications
-- Process the game in smaller chunks (translate half the files at a time)
+### ❔ How can I make Google Translate faster?
+- Keep **Concurrent Threads** at `6–8`.
+- Set **Request Delay** to `0.3s–0.5s`.
+- Keep **Aggressive Retry** turned `OFF`.
 
 ### ❔ "Could not initialize GLX" on Linux
-
+Run with software rendering fallback:
 ```bash
-# Force software rendering:
 QT_QUICK_BACKEND=software ./RenLocalizer.sh
 ```
 
 ---
 
-## ℹ️ General
-
-### ❔ How do I check for updates?
-
-Enable "Check for Updates" in Settings, or click the update button on the Dashboard. RenLocalizer checks GitHub Releases for new versions.
+## ℹ️ General & Support
 
 ### ❔ Is RenLocalizer portable?
-
-**Yes!** Settings are stored in `config.json` next to the executable. Copy the whole folder to a USB stick — it runs anywhere.
+**Yes!** Preferences are saved in `config.json` next to the executable. You can copy the folder to a USB stick and run it on any computer.
 
 ### ❔ How do I report a bug or request a feature?
-
 Open an issue on GitHub:  
 👉 [https://github.com/Lord0fTurk/RenLocalizer/issues](https://github.com/Lord0fTurk/RenLocalizer/issues)
 
-📎 **Please include:**
-- The log output from the app (use the 📋 Copy Log button)
-- Your OS and RenLocalizer version
-- What you were doing when the error occurred
+Please include your OS, RenLocalizer version, and the log output from the app.
 
-### ❔ How do I support the project?
-
-- ⭐ Star on GitHub
-- 💬 Spread the word in VN communities
-- 💖 Patreon: [https://www.patreon.com/Lord0fTurk](https://www.patreon.com/Lord0fTurk)
+### ❔ How do I support development?
+- ⭐ Star the project on GitHub
+- 💬 Share it in visual novel communities
+- 💖 Support on Patreon: [https://www.patreon.com/cw/LordOfTurk](https://www.patreon.com/cw/LordOfTurk)

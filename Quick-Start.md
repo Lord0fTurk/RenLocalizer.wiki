@@ -1,95 +1,75 @@
-# ⚡ Quick Start — Your First Translation in 5 Minutes
+# ⚡ Quick Start — Translate in 3 Simple Steps
 
-Follow these 4 simple steps to translate any Ren'Py game.
+Follow these simple steps to translate any Ren'Py visual novel in minutes.
 
 ---
 
 ## 🎯 Step 1 — Select Your Game
 
-| Button | What it does | Best for |
-|--------|-------------|----------|
-| **📁 Browse Folder** | Opens folder picker | Full game directory with `game/` inside |
-| **🎮 Browse EXE File** | Opens file picker | Game executable, RenLocalizer finds the folder |
+Click **"Browse"** or **"EXE"** in the **Game Selection** card:
 
-> ✅ **Supported:** Any Ren'Py game (`.rpy` or `.rpyc` files).  
-> 🚫 **Not supported:** Unity, RPG Maker, or other engines.
+| Button | Action | What to select |
+|:---|:---|:---|
+| **📁 Browse Folder** | Opens directory picker | The game's root folder (the folder containing `game/`) |
+| **🎮 Browse EXE File** | Opens file picker | The game's `.exe` executable |
 
 ```
-📂 MyGame/                  ← Pick this folder
+📂 MyVisualNovel/           ← Select this folder (or the .exe)
    ├── game/
-   │   ├── script.rpy       ← Text is here
+   │   ├── script.rpy       ← RenLocalizer will extract text from here
    │   ├── screens.rpy
    │   └── ...
-   └── MyGame.exe           ← Or pick this file
+   └── MyVisualNovel.exe
 ```
 
----
-
-## 🌐 Step 2 — Pick Engine & Languages
-
-On the Dashboard, find the **"Translation Engine & Languages"** card:
-
-| Setting | Recommended | Notes |
-|---------|-------------|-------|
-| **Engine** | 🌐 Google Translate | Free, no API key needed |
-| **Source Language** | 🤖 Auto-detect | Or pick the game's original language |
-| **Target Language** | 🇹🇷 Turkish | Or whatever you're translating to |
-
-> 🆕 **First time?** Just leave Google Translate selected. It works immediately with zero setup.
+> ✅ **Compatibility:** Works on all Ren'Py games (supports `.rpy`, `.rpyc`, and `.rpa` archives).  
+> 🚫 **Unsupported Engines:** Does not work on Unity, RPG Maker, or Godot.
 
 ---
 
-## 🚀 Step 3 — Start the Translation
+## 🌐 Step 2 — Pick Engine, Language & Mode
 
-Hit the big glowing button:
+In the **Configuration** area:
+
+1. **Translation Engine:**
+   - Choose **Google Translate** for free, instant, zero-setup translation (13 rotating mirrors).
+   - Or choose **OpenAI / DeepSeek / Gemini / Local LLM** for high-tier AI translation.
+2. **Target Language:** Select the language you want to play in (e.g. *Turkish*, *Russian*, *Spanish*...).
+3. **Translation Mode (for AI engines):**
+   - 🎭 **Scene Mode (Recommended):** Context-aware theatre screenplay flow. Best for character dialogues and visual novels.
+   - 📦 **JSON Mode:** Strict structured key-value data. Great for menus and UI text.
+   - 📄 **XML Mode:** Resilient tag wrapping for smaller or older models.
+
+---
+
+## 🚀 Step 3 — Start Translation & Play!
+
+Click the glowing **"START TRANSLATION" (▶)** button.
+
+The real-time progress bar and log console will guide you through the 7-stage pipeline:
 
 ```
-⚡ 【START TRANSLATION →】
+[1. VALIDATING] ➔ [2. UNRPA] ➔ [3. GENERATING] ➔ [4. PARSING] ➔ [5. TRANSLATING] ➔ [6. SAVING] ➔ [7. COMPLETED]
 ```
 
-The pipeline shows its progress in real-time:
-
-| Stage | Icon | What's happening |
-|-------|------|-----------------|
-| ✅ Validating | 🔍 | Checking game files |
-| 📦 UnRPA | 📂 | Extracting compressed archives |
-| 📁 Generating | 📁 | Creating `tl/<lang>/` folder structure |
-| 🔍 Parsing | 📖 | Scanning `.rpy` and `.rpyc` files |
-| 🌍 Translating | 🌐 | Sending text to translation engine |
-| 💾 Saving | 💾 | Writing translated files |
-| ✅ Completed | 🎉 | Done! Check the summary |
+### 🎮 Once Finished:
+1. Launch your game normally.
+2. Open the in-game **Preferences / Settings** menu.
+3. Switch the **Language** to your translated language.
+4. **Enjoy your game!** 🎉
 
 ---
 
-## 🎮 Step 4 — Play Your Translated Game
+## ⏱️ Estimated Translation Times
 
-1. 📁 The translated files are in `tl/<language>/` inside your game folder
-2. ▶️ Launch the game normally
-3. ⚙️ Go to **Settings → Language**
-4. 🌍 Select your new language
-5. 🎉 **Enjoy!**
+| Game Size | Line Count | Google Translate | Local LLM (RTX 3050+) | Cloud API (DeepSeek/GPT) |
+|:---|:---|:---|:---|:---|
+| 🟢 **Short VN** | ~5,000 lines | ~1–2 minutes | ~10–15 minutes | ~3–5 minutes |
+| 🟡 **Medium VN** | ~15,000 lines | ~3–6 minutes | ~30–45 minutes | ~10–15 minutes |
+| 🔴 **Long VN** | ~50,000+ lines | ~15–30 minutes | ~1.5–3 hours | ~30–60 minutes |
 
----
-
-## 📊 Translation Times (Approximate)
-
-| Game size | Lines | Google Time | AI Engine Time |
-|-----------|-------|-------------|----------------|
-| 🟢 Small | ~5,000 | 1–2 min | 3–5 min |
-| 🟡 Medium | ~20,000 | 5–10 min | 15–30 min |
-| 🔴 Large | ~100,000+ | 20–45 min | 1–3 hours |
-
-> 💡 **Tip:** You can minimize the app and keep working. Translation runs in the background.
+> 💡 **Background Operation:** You can minimize RenLocalizer while it translates. It runs smoothly in the background without freezing.
 
 ---
 
-## 🤔 Something not working?
-
-| Problem | Quick Fix |
-|---------|-----------|
-| ❌ Translation won't start | Check game path — make sure `game/` folder exists |
-| ❌ Google Translate is slow | Settings → raise "Concurrent Threads" to 6–8 |
-| ❌ API error (AI engines) | Check your API key in Settings → AI Configuration |
-| ❌ Game doesn't show translation | Did you switch the language in Ren'Py settings? |
-
-> 📖 For more help, see the [[FAQ]] page.
+## ❓ Need More Help? Check [[FAQ]] or [[Settings-and-Engines]].

@@ -1,99 +1,67 @@
-# 🛠️ Toolbox
+# 🛠️ Built-in Utilities & Tools
 
-The Toolbox tab (5th icon in the sidebar) gives you **4 essential tools** to polish your translation. No command line, no complex setup — just click and go.
-
----
-
-## 🔤 Tool 1: Font Helper & Injector
-
-> **Problem:** Turkish characters (İ, Ö, Ü, Ğ, Ş, Ç) show as `□□□` or `[]` in-game.  
-> **Solution:** Two tools work together — **Font Check** scans for hardcoded fonts, **Google Font Injector** downloads and injects Unicode-compatible fonts.
-
-### 🎯 When to use
-
-Your translated game looks like this: `Merhaba, □□□ □□□□?`  
-Instead of: `Merhaba, nasılsın?`
-
-### 📋 How to use
-
-```
-Step 1  ──▶  Select your game project (should already be loaded)
-Step 2  ──▶  Set your target language (e.g., Turkish)
-Step 3  ──▶  Click "⚡ Run Font Injector" to check compatibility
-Step 4  ──▶  Click "🔽 Google Fonts" to download and inject a compatible font
-Step 5  ──▶  Launch the game — characters now display correctly! ✅
-```
-
-### 🧠 Google Font Injector
-
-Automatically downloads fonts from Google Fonts (Noto Sans, Inter, Open Sans for Turkish; plus Arabic, Persian, CJK, Cyrillic, Thai, Vietnamese) and injects them using Ren'Py's runtime font hook system. Works even with hardcoded fonts.
-
-> ⚠️ **Backup recommended.** This tool modifies game files (but always safely).
+RenLocalizer integrates several automated tools directly into the translation engine to handle encrypted archives, compiled binary scripts, custom terminology, and script integrity.
 
 ---
 
-## 🩺 Tool 2: Ren'Py Lint Doctor
+## 📦 1. Automated RPA Archive Extractor
 
-> **Problem:** Game crashes after translation with "Duplicate translation" or syntax errors.  
-> **Solution:** This tool runs Ren'Py's built-in lint checker and reports issues.
+Ren'Py games often pack game scripts, screens, and assets into compressed `.rpa` archives (e.g. `archive.rpa`, `scripts.rpa`).
 
-### 🎯 When to use
-
-- Game won't start after translation
-- "The string X has been translated more than once" error
-- Random crashes during gameplay
-- You want to check for errors before distributing
-
-### 📋 How to use
-
-```
-Step 1  ──▶  Select your game project
-Step 2  ──▶  Click "🩺 Run Ren'Py Lint"
-Step 3  ──▶  Read the diagnostic output in the log
-Step 4  ──▶  Fix reported issues, re-translate if needed
-```
-
-### Common Errors & Fixes
-
-| Error | Cause | Fix |
-|-------|-------|-----|
-| 🔴 `duplicate string` | Same `old "text"` appears twice | Clear TM and re-translate |
-| 🔴 `invalid syntax` | A Ren'Py tag was corrupted | Switch to Standard output mode |
-| 🟡 `unreachable code` | Not translation-related | Safe to ignore |
-
-> 📝 **Requirement:** Ren'Py SDK must be installed on your system for lint to work.
+- **Automatic Extraction:** When you load a game, RenLocalizer checks if `.rpa` archives need extraction and automatically unpacks them into the `game/` folder.
+- **Powered by UnRPA:** Fast, reliable archive decompression without requiring external third-party extractors.
 
 ---
 
-## 📚 Tool 3: Glossary Extractor
+## 🔍 2. RPYC Binary Reader & Decompiler
 
-> **Problem:** Character names, locations, and proper nouns keep getting translated.  
-> **Solution:** This tool extracts recurring terms into a glossary file. For full glossary management (add/delete, import/export, batch translate), use the dedicated **📚 Glossary** sidebar tab.
+Many commercial and Patreon visual novels only ship with compiled `.rpyc` files, omitting the raw human-readable `.rpy` scripts.
 
-### 🎯 When to use
+- **Direct AST Traversal:** RenLocalizer includes a 2,455-line dedicated `.rpyc` binary reader capable of parsing Ren'Py AST nodes (Screen Language, Python code blocks, dialogue nodes) directly.
+- **Smart Fallback:** Unrpyc decompiler automatically reconstructs readable `.rpy` translation sources on the fly.
+- **Deep Extraction:** Traverses complex nested dictionaries, lists, and tuples to discover hidden UI strings.
 
-- Before starting a large translation project
-- You want consistent terminology across the whole game
-- Building a reference list for your translation team
+---
 
-### 📋 How to use (Toolbox)
+## 📚 3. Custom Glossary Management (`glossary.json`)
 
-```
-Step 1  ──▶  Select your game project
-Step 2  ──▶  Click "📚 Run Glossary Extractor" in Toolbox
-Step 3  ──▶  Go to the Glossary sidebar tab to view, edit, and manage terms
-Step 4  ──▶  Import/export or batch translate empty terms
-```
+To prevent character names, locations, fictional lore, or proper nouns from being translated into literal dictionary words, use the **Glossary**:
 
-### 📄 Glossary File Format
+### File Location:
+A `glossary.json` file is located in your RenLocalizer directory:
 
 ```json
 {
   "Ethan": "Ethan",
   "Elena": "Elena",
-  "Redwood City": "Kızıltaş Şehri",
-  "The Blackwood Company": "Karaorman Şirketi"
+  "Redwood City": "Redwood City",
+  "Blackwood Corp": "Blackwood Corp",
+  "Stamina": "Kondisyon"
 }
 ```
 
-> 💡 **Tip:** Use the **Glossary** sidebar tab (4th icon) for full term management — add terms manually, import from JSON/CSV/XLSX, export, and batch translate empty terms via Google.
+### How it Works:
+- **Left (Source Term):** Exact case-sensitive or case-insensitive term to match.
+- **Right (Target Replacement):** Desired translation (or leave it identical to keep it untranslated).
+- The pipeline applies glossary substitutions with word-boundary awareness, preventing partial replacements inside longer words.
+
+---
+
+## 🔤 4. Automatic Font & RTL Text Shaping
+
+- **RTL Language Detection:** When translating into Right-to-Left languages like **Arabic (`ar`)**, **Persian/Farsi (`fa`)**, or **Hebrew (`he`)**, the runtime hook automatically activates BiDi text reordering and Persian/Arabic character shaping.
+- **Unicode Support:** Preserves special characters and non-Latin scripts (Cyrillic, Greek, CJK, Turkish diacritics) seamlessly.
+
+---
+
+## ⌨️ 5. Headless CLI Engine (`run_cli.py`)
+
+For automated batch builds, CI/CD pipelines, or server environments:
+
+```bash
+# Automated translation without GUI
+python run_cli.py "D:\Games\MyVN.exe" -e deepseek -t tr --deep-scan
+
+# Interactive rich console menu
+python run_cli.py --interactive
+```
